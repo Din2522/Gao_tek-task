@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Startup Multi-Page - Figma Design</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #192145;
+      --primary: #202760;
+      --accent: #3ad7c9;
+      --light-green: #45f4b7;
+      --purple: #6b54e2;
+      --white: #fff;
+      --light: #f6f6fb;
+      --shadow: 0 4px 24px rgba(31,19,56,0.10);
+      --radius: 18px;
+    }
+    html, body { margin:0; padding:0; font-family: 'Montserrat', Arial, sans-serif; box-sizing: border-box; color:var(--white); background:var(--navy);}
+    body { background: linear-gradient(180deg, #1a225b 0%, #181044 120%); }
+
+    /* Centered header navigation */
+    .centered-header {
+      position: absolute;
+      width: 100%;
+      top: 0;
+      left: 0;
+      background: rgba(25,33,69,0.84);
+      text-align: center;
+      padding: 18px 0 10px;
+      z-index: 10;
+    }
+    .centered-header nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 26px;
+      justify-content: center;
+      font-size: 1.07rem;
+    }
+    .centered-header nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 1px;
+      padding: 2px 9px;
+      border-radius: 8px;
+      transition: background 0.18s;
+    }
+    .centered-header nav a:hover { background: #283169; color: #37f6eb;}
+    .centered-header nav span { margin-left:8px; font-size: 1.15rem; }
+
+    /* -------- Hero Section -------- */
+    .hero {
+      background-image: url('mountain.jpg');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      position: relative;
+      min-height: 520px;
+      box-shadow: 0 0 0 100vw rgba(25,33,69,0.23) inset;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 110px 15px 70px;
+    }
+    .hero .main-title {
+      font-size: 2.65rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: 1.7px;
+      color: var(--white);
+      z-index: 1;
+    }
+    .hero .stanza {
+      font-size: 1.27rem;
+      font-weight: 400;
+      margin-bottom: 16px;
+      color: #d6e1fd;
+      z-index: 1;
+    }
+    .hero .subtext {
+      font-size: 1.05rem;
+      font-weight: 400;
+      margin-bottom: 38px;
+      color: #cdd2ee;
+      z-index: 1;
+    }
+
+    /* -------- Section 2: Generator -------- */
+    .section-generator {
+      background: linear-gradient(180deg, #192145 50%, #321B6A 100%);
+      text-align: center;
+      padding: 78px 8px 30px;
+      position: relative;
+    }
+    .section-generator h2 {
+      font-size: 2rem; font-weight: 700; margin-bottom: 19px; color: var(--white); letter-spacing: 1px;
+    }
+    .section-generator p {
+      width: 620px; max-width: 98vw; margin: 0 auto; color: #c3ccf3; font-size: 1.15rem;
+    }
+
+    /* -------- Section 3: Features BG -------- */
+    .features-bg-section {
+      position: relative; padding: 80px 0 70px; min-height: 460px; overflow: hidden;
+    }
+    .features-bg-img { background: url('Rectangle.png') center/cover no-repeat; position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.91; z-index: 1; }
+    .features-inner {
+      position: relative; display: flex; align-items: center; gap: 48px; justify-content: center; z-index: 2;
+    }
+    .features-mockup img { width: 330px; max-width: 88vw; border-radius: 16px 16px 30px 30px; background: #fff; }
+    .features-content {
+      background: rgba(30,34,90,0.79); padding: 34px 30px; border-radius: 18px; min-width: 300px; max-width: 430px;
+      color: #fff; box-shadow: 0 4px 24px rgba(31,19,56,0.09);
+    }
+    .features-content h2 {
+      font-size: 1.65rem; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; gap: 12px;
+    }
+    .diamond { font-size: 1.24em; }
+    .copy-symbol { font-size: 1.18em; margin-right: 7px; vertical-align: middle; color: #3ad7c9;}
+    .features-content p { margin-top:8px; font-size:1.09rem; color:#dbe8f7;}
+
+    /* -------- Section 4: Auth (Sign up/Login) -------- */
+    .auth-tabs {
+      display: flex; justify-content: center; gap:18px; margin-bottom: 26px; margin-top:50px;
+    }
+    .auth-tabs button {
+      background: transparent; border: none; color:#fff; font-size:1.09rem; font-weight:700; cursor:pointer; padding: 10px 28px; border-radius: 22px; transition: background 0.16s;
+    }
+    .auth-tabs button.active { background: #253269; color: #49e7b8; }
+    .auth-form-wrap {
+      display:flex; justify-content:center; align-items:flex-start; gap:40px; flex-wrap:wrap;
+    }
+    .auth-form { background: #fff; color: #18223b; border-radius: 16px; padding: 29px 34px; width:340px; }
+    .auth-form h3 { margin-bottom:14px; }
+    .auth-form label, .auth-form input { display:block; width:100%; }
+    .auth-form input { margin-bottom:18px; padding:12px; border-radius:8px; border: 1px solid #b8b8c1; background: #eef3fa; font-size:1.02rem; }
+    .auth-form .btn { background: var(--accent); color: var(--navy); width: 100%; font-weight: bold; border:none; border-radius:22px; padding:12px 0; margin-top:6px;}
+    .auth-form .btn:hover { background: var(--light-green);}
+    .auth-form .swap-link { text-align:right; margin-top:10px; font-size:.97rem;}
+    .auth-form .swap-link button {background:none; border:none; color:#3ad7c9; cursor:pointer; font-weight:bold;}
+
+    /* -------- Section 5: Happy Clients Grid -------- */
+    .clients-section { background: #222452; color: #fff; padding: 62px 0 54px; text-align: center;}
+    .clients-section h2 { margin-bottom: 28px; }
+    .clients-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 32px 38px; justify-content: center; max-width: 800px; margin: 0 auto;
+    }
+    .client-card {
+      background: #312a72; color: #fff; padding: 24px 20px; border-radius: 16px; box-shadow: 0 1.5px 8px #161a32da;
+      display: flex; flex-direction: column; align-items: center; min-width: 182px;
+    }
+    .client-card img {
+      width: 52px; height: 52px; border-radius: 50%; object-fit: cover; margin-bottom: 9px; border: 2.5px solid #5ad5f3;
+    }
+    .client-name { font-weight: bold; margin-top: 9px; color: #6ed9a5; }
+
+    /* -------- Section 6: Video Setup -------- */
+    .video-section {
+      background-image: url('Baground(1).png');
+      background-size: cover;
+      background-position: center;
+      box-shadow: 0 0 0 100vw rgba(25,33,69,0.22) inset;
+      text-align: center;
+      padding: 88px 0 76px;
+      position: relative;
+    }
+    .video-section h2 { font-size: 2.2rem; font-weight: 700; color: var(--white); letter-spacing: 1px; margin-bottom: 19px;}
+    .yt-play-btn {
+      display: inline-block; width:58px; height:58px; border-radius:50%; background:#ec2828; color:#fff; box-shadow: 0 2px 13px #ba1010;
+      text-align:center; font-size:2.5rem; vertical-align:middle; margin-right:18px; position:relative;
+    }
+    .yt-play-btn:after {
+      content: "▶"; position:absolute; left:55%; top:52%; transform:translate(-50%,-56%); font-size:2.18rem; color:#fff;
+    }
+    .get-started-btn { background: #45f4b7; color: #1a225b; font-weight:bold; padding: 12px 39px; border-radius: 30px; font-size: 1.11rem; border: none; cursor: pointer; margin-top: 16px;}
+    .get-started-btn:hover { background: #8af4c0;}
+    .video-section .subtext {margin-bottom: 24px; color:#d8f5ef;}
+
+    /* -------- Section 7: Last Works (full bg img) -------- */
+    .works-section {
+      background-image: url('Works.png');
+      background-size: cover;
+      background-position: center;
+      min-height: 380px;
+      box-shadow: 0 0 0 100vw rgba(25,33,69,0.21) inset;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: var(--white);
+      text-align: center;
+      padding: 85px 0 38px;
+    }
+    .works-row { display: flex; flex-wrap: wrap; justify-content:center; gap: 30px; margin-top: 24px;}
+    .works-thumb {
+      width: 210px; height:130px; border-radius:14px; overflow:hidden; box-shadow:0 2px 14px #0e172c44;
+      background: #e6e7fe; display: flex; align-items: center; justify-content: center;
+    }
+    .works-thumb img { width: 100%; height: 100%; object-fit:cover;}
+    .works-title { margin-bottom: 30px; font-size: 1.3rem; }
+
+    /* -------- Section 8: Startup Crew -------- */
+    .crew-section {
+      background: var(--navy);
+      color: var(--white);
+      text-align: center;
+      padding: 60px 0 46px;
+    }
+    .crew-members {
+      display: flex;
+      justify-content: center;
+      gap: 17px;
+      flex-wrap: wrap;
+    }
+    .crew-member {
+      background: var(--primary);
+      border-radius: 50%;
+      box-shadow: var(--shadow);
+      width: 128px;
+      text-align: center;
+      margin-bottom: 19px;
+      padding: 15px 0 13px 0;
+      display: flex; flex-direction:column; align-items:center;
+    }
+    .crew-member img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: var(--white); margin-bottom: 7px;}
+    .crew-member h4 { margin: 1.5px 0 4px; font-size: 1rem; font-weight: 700;}
+    .crew-member p { font-size: 0.93rem; color: #cdd2ee; margin-bottom: 3px;}
+    .social-logos { display: flex; justify-content: center; gap: 7px;}
+    .social-logos img { width: 18px; border-radius: 50%; transition: box-shadow 0.17s;}
+    .social-logos img:hover { box-shadow: 0 2px 9px var(--accent);}
+
+    /* -------- Section 9: Contact -------- */
+    .contact-section {
+      display: flex; justify-content: center; align-items: flex-start;
+      background: var(--primary); color: var(--white); padding: 76px 0 68px; gap: 58px;
+    }
+    .contact-left {
+      flex: 1; max-width: 400px; font-size: 1.04rem; padding-right: 14px;
+      display: flex; flex-direction: column; align-items: flex-start;
+    }
+    .contact-image { width:59px; height:59px; border-radius:12px; margin-bottom:15px; object-fit:cover;}
+    .register-form {
+      background: var(--navy);
+      border-radius: 18px;
+      padding: 32px 28px;
+      box-shadow: var(--shadow);
+      flex: 1;
+      max-width: 320px;
+      color: var(--white);
+      display:flex; flex-direction:column;
+    }
+    .register-form input, .register-form textarea {
+      width: 100%; margin-bottom: 13px; padding: 11px; border-radius: 8px;
+      border: 1px solid var(--accent); background: #232a56; color: var(--white); font-size: 1rem;
+    }
+    .register-form .btn {
+      background: var(--accent); color: var(--navy); width: 100%; font-weight:bold; border:none; border-radius:22px; padding:12px 0; margin-top:7px;
+    }
+    .register-form .btn:hover { background:var(--light-green); }
+    @media (max-width: 960px) {
+      .features-inner, .auth-form-wrap, .clients-grid, .crew-members, .works-row, .contact-section, .pricing-cards {
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+      }
+      .contact-section { gap:18px; padding:32px 0 37px;}
+      .works-row { flex-wrap:wrap; }
+      .features-mockup img {width: 80vw;}
+    }
+    @media (max-width: 700px) {
+      .centered-header nav {gap:13px;}
+      .hero .main-title, .section-generator h2, .features-content h2, .video-section h2, .crew-section h2 { font-size: 1.22rem !important; }
+    }
+    @media(max-width:600px) {
+      .features-mockup img, .features-content, .auth-form, .register-form {
+        max-width:90vw; width:97vw;
+      }
+      .works-thumb { width: 92vw; height: 100px;}
+      .clients-grid { grid-template-columns: 1fr; gap:20px;}
+      .crew-member { width: 94vw;}
+      .contact-section { flex-direction:column; align-items:center; padding:28px 0 22px;}
+    }
+
+    /* -------- Section 10: Pricing -------- */
+    .pricing-section {
+      background-image: url('Baground(2).png');
+      background-size: cover; background-position: center;
+      text-align: center;
+      padding: 82px 0 72px;
+      background-blend-mode: overlay;
+      background-color: rgba(25,33,69,0.87);
+      color: var(--white);
+    }
+    .pricing-title { font-size: 2.23rem; font-weight: 700; letter-spacing: 1.4px; margin-bottom: 30px; color: #bfcffe;}
+    .pricing-cards {
+      display: flex; justify-content: center; gap: 30px; flex-wrap: wrap;
+      background: rgba(21,25,62,0.73); border-radius:16px; padding:22px 12px; box-shadow:0 5px 17px #17233962; margin:0 auto; max-width:980px;
+    }
+    .pricing-card { background: var(--primary); color: var(--white); border-radius:var(--radius); padding:32px 25px; width:250px; box-shadow: var(--shadow); text-align:center; }
+    .pricing-card .plan { font-size: 1.08rem; margin-bottom: 10px; font-weight:bold; color: var(--accent);}
+    .pricing-card .price { font-size: 2.48rem; font-weight: 700; margin-bottom: 10px; color: var(--light-green);}
+    .pricing-card ul { list-style: none; padding: 0; margin-bottom: 12px; text-align: left; color: #cdd2ee; font-size: .99rem;}
+    .pricing-card ul li:before { content: "✓"; color: var(--light-green); margin-right: 6px; font-size: 1.04em; }
+    .pricing-card .btn { background: var(--accent); color: var(--navy); font-weight: bold; width: 100%; border:none; border-radius:22px; padding:12px 0;}
+    .pricing-card .btn:hover { background:var(--light-green);}
+    @media(max-width:750px){
+      .pricing-cards { flex-direction:column; gap:19px; }
+      .pricing-card { width:96vw; max-width:330px;}
+    }
+    /* Footer */
+    .footer {
+      background: #20276e;
+      color: #dfdead;
+      text-align: center;
+      padding: 18px 0;
+      font-size: 1rem;
+      letter-spacing: 0.03em;
+    }
+  </style>
+  <script>
+    // Toggle Between Signup/Login
+    function showAuth(which) {
+      document.getElementById('signup-form').style.display = which === 'signup' ? 'block' : 'none';
+      document.getElementById('login-form').style.display = which === 'login' ? 'block' : 'none';
+      let tabs = document.querySelectorAll('.auth-tabs button');
+      tabs[0].classList.toggle('active', which === 'signup');
+      tabs[1].classList.toggle('active', which === 'login');
+    }
+    window.onload = function() { showAuth('signup'); };
+  </script>
+</head>
+<body>
+  <!-- Header -->
+  <header class="centered-header">
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Features</a>
+      <a href="#">Pricing</a>
+      <a href="#">Blog</a>
+      <a href="#">Bē</a>
+      <span>☸️</span>
+    </nav>
+  </header>
+
+  <!-- 1: HERO Section -->
+  <section class="hero">
+    <div class="main-title">Forget About Code</div>
+    <div class="stanza">Startup Framework gives you complete freedom<br> over your creative process — you don’t have to think about any technical aspects.</div>
+    <div class="subtext">There are no limits and absolutely no coding. Get started instantly with rich Figma templates and powerful generator tools.</div>
+  </section>
+
+  <!-- 2: Generator Text -->
+  <section class="section-generator">
+    <h2>Powerful Generator and Free Figma Sources</h2>
+    <p>Startup Framework contains components and complex blocks which can easily be integrated into almost any design. All of the components are made in the same style, and can easily be integrated into projects, allowing you to create hundreds of solutions.</p>
+  </section>
+
+  <!-- 3: Features Section With Images/Symbols -->
+  <section class="features-bg-section">
+    <div class="features-bg-img"></div>
+    <div class="features-inner">
+      <div class="features-mockup">
+        <img src="Mockup.png" alt="Laptop mockup" />
+      </div>
+      <div class="features-content">
+        <h2>
+          We Create Something New
+          <span class="diamond">💎</span>
+        </h2>
+        <p>
+          <span class="copy-symbol">⧉</span>We have created a new product that will help designers, developers and companies create websites quickly and easily for their startups.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4: Auth (Sign up/Login swap) -->
+  <div class="auth-tabs">
+    <button class="active" onclick="showAuth('signup')">Sign Up</button>
+    <button onclick="showAuth('login')">Log In</button>
+  </div>
+  <div class="auth-form-wrap">
+    <div id="signup-form" class="auth-form">
+      <h3>Create an Account</h3>
+      <label>Email</label>
+      <input type="email" placeholder="Enter Email..." required>
+      <label>Password</label>
+      <input type="password" placeholder="Enter Password..." required>
+      <button class="btn">Sign Up</button>
+      <div class="swap-link">Already have an account? <button type="button" onclick="showAuth('login')">Log In</button></div>
+    </div>
+    <div id="login-form" class="auth-form" style="display:none;">
+      <h3>Log In</h3>
+      <label>Email</label>
+      <input type="email" placeholder="Enter Email..." required>
+      <label>Password</label>
+      <input type="password" placeholder="Enter Password..." required>
+      <button class="btn">Log In</button>
+      <div class="swap-link">New here? <button type="button" onclick="showAuth('signup')">Sign Up</button></div>
+    </div>
+  </div>
+
+  <!-- 5: Happy Clients Grid 2x2 -->
+  <section class="clients-section">
+    <h2>Our Happy Clients</h2>
+    <div class="clients-grid">
+      <div class="client-card">
+        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Client One">
+        <p>Gets a fully ready site using Startup Framework.</p>
+        <div class="client-name">Alex Martin</div>
+      </div>
+      <div class="client-card">
+        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Client Two">
+        <p>Seamless workflows and great design for our site.</p>
+        <div class="client-name">Priya Reddy</div>
+      </div>
+      <div class="client-card">
+        <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Client Three">
+        <p>The most important part is the samples — easy to use!</p>
+        <div class="client-name">Samir Patel</div>
+      </div>
+      <div class="client-card">
+        <img src="https://randomuser.me/api/portraits/women/25.jpg" alt="Client Four">
+        <p>My website was ready-to-go with Startup Framework.</p>
+        <div class="client-name">Lina Chen</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6: Easy to Setup/Video -->
+  <section class="video-section">
+    <h2>Easy to setup. Easy to maintain.</h2>
+    <p class="subtext">Bootstrap is a widely-used, sleek, intuitive and powerful front-end framework for faster and easier web development.</p>
+    <div>
+      <span class="yt-play-btn"></span>
+      <button class="get-started-btn">Get Started</button>
+    </div>
+  </section>
+
+  <!-- 7: Last Works, Gallery Style -->
+  <section class="works-section">
+    <div class="works-title">Last works</div>
+    <div class="works-row">
+      <div class="works-thumb">
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80" alt="Gallery 1"/>
+      </div>
+      <div class="works-thumb">
+        <img src="https://images.unsplash.com/photo-1465101162946-4377e57745c3?auto=format&fit=crop&w=400&q=80" alt="Gallery 2"/>
+      </div>
+      <div class="works-thumb">
+        <img src="https://images.unsplash.com/photo-1416339306562-f3d12fefd36f?auto=format&fit=crop&w=400&q=80" alt="Gallery 3"/>
+      </div>
+      <div class="works-thumb">
+        <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=400&q=80" alt="Gallery 4"/>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8: Startup Crew with 5 members -->
+  <section class="crew-section">
+    <h2>Startup Crew</h2>
+    <p>The most important part of the Startup Framework is the samples. The samples form a set of 25 usable pages you can use as is or add new blocks from UI Kit.</p>
+    <div class="crew-members">
+      <div class="crew-member">
+        <img src="https://randomuser.me/api/portraits/women/80.jpg" alt="Leah Salomon">
+        <h4>Leah Salomon</h4>
+        <p>UI Designer</p>
+        <div class="social-logos">
+          <img src="logo-twitter.png" alt="Twitter">
+          <img src="logo-instagram.png" alt="Instagram">
+        </div>
+      </div>
+      <div class="crew-member">
+        <img src="https://randomuser.me/api/portraits/men/18.jpg" alt="Colin Timmons">
+        <h4>Colin Timmons</h4>
+        <p>UIX Designer</p>
+        <div class="social-logos">
+          <img src="logo-twitter.png" alt="Twitter">
+          <img src="logo-dribbble.png" alt="Dribbble">
+        </div>
+      </div>
+      <div class="crew-member">
+        <img src="https://randomuser.me/api/portraits/men/38.jpg" alt="Miguel Osborne">
+        <h4>Miguel Osborne</h4>
+        <p>Front-end Developer</p>
+        <div class="social-logos">
+          <img src="logo-github.png" alt="Github">
+          <img src="logo-facebook.png" alt="Facebook">
+        </div>
+      </div>
+      <div class="crew-member">
+        <img src="https://randomuser.me/api/portraits/men/95.jpg" alt="Taylor Simon">
+        <h4>Taylor Simon</h4>
+        <p>Product Manager</p>
+        <div class="social-logos">
+          <img src="logo-linkedin.png" alt="LinkedIn">
+        </div>
+      </div>
+      <div class="crew-member">
+        <img src="https://randomuser.me/api/portraits/men/21.jpg" alt="Steven MacAlister">
+        <h4>Steven MacAlister</h4>
+        <p>Copywriter</p>
+        <div class="social-logos">
+          <img src="logo-twitter.png" alt="Twitter">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9: Contact Section -->
+  <section class="contact-section">
+    <div class="contact-left">
+      <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&q=80" alt="Contact image" class="contact-image"/>
+      <h2>Let's Keep in Touch</h2>
+      <p>We have created a product that helps developers and companies build websites fast. Contact us to get started!</p>
+    </div>
+    <form class="register-form">
+      <input type="text" placeholder="Your name" required>
+      <input type="text" placeholder="Budget" required>
+      <textarea rows="4" placeholder="Your message"></textarea>
+      <button class="btn" type="submit">Send</button>
+    </form>
+  </section>
+
+  <!-- 10: Pricing Section -->
+  <section class="pricing-section">
+    <div class="pricing-title">Plans & Pricing</div>
+    <div class="pricing-cards">
+      <div class="pricing-card">
+        <div class="plan">Starter</div>
+        <div class="price">9.99</div>
+        <ul>
+          <li>2GB of space</li>
+          <li>14 days of backups</li>
+          <li>Social integrations</li>
+          <li>Client billing</li>
+          <li>Remote access</li>
+          <li>Custom domain</li>
+          <li>24 hours support</li>
+          <li>Admin tools</li>
+          <li>Collaboration tools</li>
+          <li>User management</li>
+        </ul>
+        <button class="btn">Get Started</button>
+      </div>
+      <div class="pricing-card">
+        <div class="plan">Professional</div>
+        <div class="price">19.99</div>
+        <ul>
+          <li>2GB of space</li>
+          <li>14 days of backups</li>
+          <li>Social integrations</li>
+          <li>Client billing</li>
+          <li>Remote access</li>
+          <li>Custom domain</li>
+          <li>24 hours support</li>
+          <li>Admin tools</li>
+          <li>Collaboration tools</li>
+          <li>User management</li>
+        </ul>
+        <button class="btn">Get Started</button>
+      </div>
+      <div class="pricing-card">
+        <div class="plan">Team</div>
+        <div class="price">49.99</div>
+        <ul>
+          <li>2GB of space</li>
+          <li>14 days of backups</li>
+          <li>Social integrations</li>
+          <li>Client billing</li>
+          <li>Remote access</li>
+          <li>Custom domain</li>
+          <li>24 hours support</li>
+          <li>Admin tools</li>
+          <li>Collaboration tools</li>
+          <li>User management</li>
+        </ul>
+        <button class="btn">Get Started</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    &copy; 2025 Startup Framework | All rights reserved.
+  </footer>
+</body>
+</html>
